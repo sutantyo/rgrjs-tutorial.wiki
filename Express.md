@@ -13,3 +13,9 @@ The command to start the server is
 ```
   babel-node --presets es2015 server.js
 ```
+
+For serving html pages, one approach is to use the middleware
+```
+  app.use(express.static('public'));
+```
+which by default will try to server index.html in this folder. 
