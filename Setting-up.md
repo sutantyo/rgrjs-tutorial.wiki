@@ -5,7 +5,7 @@ The easiest way to install node.js is by using [nvm (node version manager)]
 ```
   curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.30.2/install.sh | bash
 ```
-and refer to the Github page if there are any problems (there could be some issues.
+and refer to the Github page if there are any problems.
 Once nvm is installed, then to install the latest stable version of node, type
 ```
   nvm install node
@@ -20,6 +20,22 @@ means we can write ``nvm use old`` instead of ``nvm use v4.0.0`` to make that ve
   nvm alias default node
 ```
 since ``node`` always 'points' to the latest version.
+
+### Starting a project
+
+If you haven't already, then now is probably a good idea to set up a git repository and set the local folder to house the files locally. My preferred method is to create a repo on github.com and then clone that locally, adding the ``.gitignore``.
+
+To start a node project, run ``npm init``, which will create a package.json. This json file contains all the dependencies that are needed for the project, and to make the project run in another machine, you simply need to call ``npm install`` to install all these dependencies on the machine. For example, to install express, we write
+```
+  npm install --save express
+```
+The ``--save`` options store this dependency in ``package.json``. It was also recommended that if you want to start fresh, you should delete the node_modules folder and do another round of npm install. Here are the other packages installed for this project:
+```
+  npm install --save webpack
+  npm install --save babel babel-core
+  npm install --save react react-dom
+```
+There are two more babel packages
 
 ## Webpack and Babel
 
