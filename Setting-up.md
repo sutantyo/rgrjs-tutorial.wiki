@@ -15,12 +15,11 @@ aliases for different versions, for example
 ```
   nvm alias old v4.0.0 
 ```
-then ``nvm use old`` will be the same as ``nvm use v4.0.0``, making that version the default node for the current session. The alias ``default`` is used to specify the default version to be used on any new shell, 
-and the usual practise is to write
+means we can write ``nvm use old`` instead of ``nvm use v4.0.0`` to make that version the default node versuib for the current shell. The alias ``default`` is used to specify the default version to be used on any new shell, and the usual practise is to write
 ``` 
   nvm alias default node
 ```
-since node always 'points' to the latest version of node.
+since ``node`` always 'points' to the latest version.
 
 ## Webpack and Babel
 
