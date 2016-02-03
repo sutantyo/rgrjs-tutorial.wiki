@@ -1,4 +1,4 @@
-## NVM, Node, and Express
+## nvm, Node, and Express
 
 The easiest way to install node.js is by using [nvm (node version manager)]
 (https://github.com/creationix/nvm). To install or update nvm, use
@@ -38,10 +38,9 @@ The ES6 syntax is currently not supported by modern browsers,
 so our source code needs to be transpiled first into ES2015, and this is where Babel comes in. 
 You can read more about ES2015 [on Babel's webpage](https://babeljs.io/docs/learn-es2015/).
 
-The Babel library is split into numerous packages, and we are going to be using a few. Some of these packages may have dependencies that we'll cover later (webpack for one). Here is the list:
+The Babel library is split into numerous packages, and we are going to be using a few. Some of these packages may have dependencies that we'll cover later (react, for example). Here is the list:
 ```
   npm install --save babel babel-core
-  npm install --save react react-dom
   npm install --save babel-preset-react babel-preset-es2015
   npm install -g babel-cli
 ```
@@ -49,6 +48,19 @@ The Babel library is split into numerous packages, and we are going to be using 
 because we are using ES2015 syntax). Note that, YOU SHOULD NOT USE ``babel-node`` IN PRODUCTION. 
 You can read [this discussion on stack overflow](http://stackoverflow.com/questions/30773756/is-it-okay-to-use-babel-node-in-production) once you get to that stage.
 
-## Webpack and Bab
+## ``nodemon`` and ``package.json``
+
+While ``babel-node`` is used to start the web-server (read on the first few paragraph of [Express](Express) for more info), every time changes are made on the base code, you need to restart the server for the changes to take place. You can however install the ``nodemon`` package to automate this:
+```
+  npm install -g nodemon
+```
+In the default ``package.json``, there is the option ``"main" : "index.js"``, which sets ``index.js`` as the file to be run to start the server. If you run ``nodemon``, it will call ``node index.js`` and automatically restart it whenever ``index.js`` is modified. An even better option is to add a script option inside ``package.json``
+```
+  "scripts" : { "start" : "babel-node --presets es2015 server.js" }
+```
+and removing the ``"main"`` option. ``nodemon`` will then run the 'start' script when it is called.
+
 
 ## React
+
+  npm install --save react react-dom
