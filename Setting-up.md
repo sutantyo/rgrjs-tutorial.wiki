@@ -48,7 +48,7 @@ The Babel library is split into numerous packages, and we are going to be using 
 because we are using ES2015 syntax). Note that, YOU SHOULD NOT USE ``babel-node`` IN PRODUCTION. 
 You can read [this discussion on stack overflow](http://stackoverflow.com/questions/30773756/is-it-okay-to-use-babel-node-in-production) once you get to that stage.
 
-## ``nodemon`` and ``package.json``
+## nodemon and package.json
 
 While ``babel-node`` is used to start the web-server (read on the first few paragraph of [Express](Express) for more info), every time changes are made on the base code, you need to restart the server for the changes to take place. You can however install the ``nodemon`` package to automate this:
 ```
