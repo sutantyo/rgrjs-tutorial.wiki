@@ -66,6 +66,7 @@ and removing the ``"main"`` option. ``nodemon`` will then run the 'start' script
 Webpack is a module bundler, i.e. it allows you to organise your code in modules, which is very useful when 
 writing react code (since each component is one file). [You can read more about it here.](http://webpack.github.io/docs/motivation.html). Anyway, for our purposes, just install the following:
 ```
+  npm install --save-dev webpack
   npm install --save react react-dom
 ```
 and have the following inside webpack.config.js
@@ -83,13 +84,16 @@ module.exports = {
     loaders: [
       { test: /\.js[x]?$/,
         exclude: /node_modules/,
-	loader: "babel-loader",
-	query: { presets: ['react','es2015'] }
-      }]
-    }
+        loader: "babel-loader",
+        query: { presets: ['react','es2015'] }
+    }]
+  }
 };
 ```
 The default output name is bundle.js, which needs to be linked
-from the main html page i.e. <script src=path_to/bundle.js></script>
+from the main html page i.e. ``<script src=path_to/bundle.js></script>``
 
-
+In package.json, you also need to add react preset, i.e.
+```js
+"scripts": { "start": "babel-node --presets react,es2015 server.js" }
+```
