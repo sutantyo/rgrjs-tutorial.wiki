@@ -50,3 +50,27 @@ Note that ReactDOM.render must be passed only one html container, so if you want
     document.getElementById('example')
   );
 ```
+The preferred method for me in writing react code is to use the class syntax, since adding logic is a breeze
+```js
+class Hello extends React.Component{
+  constructor(props){
+    super(props);
+  }
+
+  static getDayorNight(){
+    var today = new Date(Date.now());
+    if (today.getHours() < 18 && today.getHours() > 9)
+      return "Good day";
+    else if (today.getHours() >= 18 && today.getHours() < 2)
+      return "Good evening";
+    else
+      return "Good morning";
+  }
+
+  render(){
+    var greetings = Hello.getDayorNight();
+    return (<div>
+             <h3> {greetings}, hello world from react </h3>
+           </div>
+  )}
+```
