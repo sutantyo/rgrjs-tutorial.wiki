@@ -61,15 +61,20 @@ In the default ``package.json``, there is the option ``"main" : "index.js"``, wh
 and removing the ``"main"`` option. ``nodemon`` will then run the 'start' script when it is called.
 
 
-## Webpack and React
+## React and Webpack
 
+I wrote a [quick start guide here](React) for React, but
+you can always get more information from [the main site](https://facebook.github.io/react/).
+We will also be using Webpack to make life easier when it comes to code organisation.
 Webpack is a module bundler, i.e. it allows you to organise your code in modules, which is very useful when 
-writing react code (since each component is one file). [You can read more about it here.](http://webpack.github.io/docs/motivation.html). Anyway, for our purposes, just install the following:
-```
+writing React code (since each component is one file). [You can read more about it here.](http://webpack.github.io/docs/motivation.html) 
+
+First, install these two components
+```js
   npm install --save-dev webpack
   npm install --save react react-dom
 ```
-and have the following inside webpack.config.js
+then add the following webpack.config.js in the project root folder
 ```js
 module.exports = {
   entry: "<entry point>",
@@ -91,7 +96,10 @@ module.exports = {
 };
 ```
 The default output name is bundle.js, which needs to be linked
-from the main html page i.e. ``<script src=path_to/bundle.js></script>``
+from the main html page i.e. ``<script src=path_to/bundle.js></script>``. 
+The loader is a preprocessor for your files before they get bundled, and in this case, we're using
+the Babel loader since we are going to write our React files in ES2015. The test option let the loader
+know what files to be preprocessed (which in our case will be the js and jsx files).
 
 In package.json, you also need to add react preset, i.e.
 ```js
