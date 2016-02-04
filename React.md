@@ -17,7 +17,7 @@ and that's it! It will inject the heading into the div with the id 'example'.
 You can create your own html elements with react. For example, to achieve the same output as above, 
 we can write this way:
 ```js
-  var Hello = React.createClass({
+var Hello = React.createClass({
   render: function() {
     return React.createElement("h3", {id:"hello"}, "Hello world from react!");
   }
