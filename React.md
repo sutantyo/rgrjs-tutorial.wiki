@@ -1,8 +1,52 @@
-For a super quick start on React, without using npm, add these script tags to the html:
+For a super quick start on react, without using npm, add these script tags to the html:
 ```html
     <script src="https://cdnjs.cloudflare.com/ajax/libs/react/0.14.7/react.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/react/0.14.7/react-dom.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.8.23/browser.min.js"></script>
     <script type="text/babel" src="..."></script>
 ```
-and put the react js file where the ... is above.
+and put the react js in the last script (i.e. fill in the ... above). The minimal react js file is 
+```js
+  ReactDOM.render(
+    <h1> Hello world </h1>
+    document.getElementById('example')
+  );
+```
+and that's it! It will inject the heading into the div with the id 'example'. 
+
+You can create your own html elements with react. For example, to achieve the same output as above, 
+we can write this way:
+```js
+  var Hello = React.createClass({
+  render: function() {
+    return React.createElement("h3", {id:"hello"}, "Hello world from react!");
+  }
+});
+```
+where createElement is a function that takes three parameters: the element to create (the html tag name),
+any html attributes (class, id, etc), and any children.
+
+Once declared, you now have two ways to inject this to your html. The first is 
+```js
+  ReactDOM.render(
+    React.createElement(Hello),
+    document.getElementById('example')
+  );
+```
+and the second is the syntactic sugar version, 
+```js
+  ReactDOM.render(
+    <Hello></Hello>,
+    document.getElementById('example')
+  );
+```
+Note that ReactDOM.render must be passed only one html container, so if you want to render multiple html elements, you need to wrap it in a div, e.g.
+```js
+  ReactDOM.render(
+    <div>
+      <Hello></Hello>
+      <Hello></Hello>
+    </div>,
+    document.getElementById('example')
+  );
+```
