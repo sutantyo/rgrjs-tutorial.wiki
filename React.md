@@ -1,16 +1,16 @@
 For a super quick start on react, without using npm, add these script tags to the html:
 ```html
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/0.14.7/react.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/0.14.7/react-dom.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.8.23/browser.min.js"></script>
-    <script type="text/babel" src="..."></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/0.14.7/react.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/0.14.7/react-dom.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/5.8.23/browser.min.js"></script>
+<script type="text/babel" src="..."></script>
 ```
 and put the react js in the last script (i.e. fill in the ... above). The minimal react js file is 
 ```js
-  ReactDOM.render(
-    <h1> Hello world </h1>
-    document.getElementById('example')
-  );
+ReactDOM.render(
+  <h1> Hello world </h1>
+  document.getElementById('example')
+);
 ```
 and that's it! It will inject the heading into the div with the id 'example'. 
 
@@ -28,27 +28,27 @@ any html attributes (class, id, etc), and any children.
 
 Once declared, you now have two ways to inject this to your html. The first is 
 ```js
-  ReactDOM.render(
-    React.createElement(Hello),
-    document.getElementById('example')
-  );
+ReactDOM.render(
+  React.createElement(Hello),
+  document.getElementById('example')
+);
 ```
 and the second is the syntactic sugar version, 
 ```js
-  ReactDOM.render(
-    <Hello></Hello>,
-    document.getElementById('example')
-  );
+ReactDOM.render(
+  <Hello></Hello>,
+  document.getElementById('example')
+);
 ```
 Note that ReactDOM.render must be passed only one html container, so if you want to render multiple html elements, you need to wrap it in a div, e.g.
 ```js
-  ReactDOM.render(
-    <div>
-      <Hello></Hello>
-      <Hello></Hello>
-    </div>,
-    document.getElementById('example')
-  );
+ReactDOM.render(
+  <div>
+    <Hello></Hello>
+    <Hello></Hello>
+  </div>,
+  document.getElementById('example')
+);
 ```
 The preferred method for me in writing react code is to use the class syntax, since adding logic is a breeze
 ```js
