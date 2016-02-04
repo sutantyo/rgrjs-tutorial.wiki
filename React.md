@@ -73,4 +73,5 @@ class Hello extends React.Component{
              <h3> {greetings}, hello world from react </h3>
            </div>
   )}
+}
 ```
