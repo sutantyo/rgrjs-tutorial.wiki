@@ -61,6 +61,35 @@ In the default ``package.json``, there is the option ``"main" : "index.js"``, wh
 and removing the ``"main"`` option. ``nodemon`` will then run the 'start' script when it is called.
 
 
-## React
+## Webpack and React
 
+Webpack is a module bundler, i.e. it allows you to organise your code in modules, which is very useful when 
+writing react code (since each component is one file). [You can read more about it here.](http://webpack.github.io/docs/motivation.html). Anyway, for our purposes, just install the following:
+```
   npm install --save react react-dom
+```
+and have the following inside webpack.config.js
+```js
+module.exports = {
+  entry: "<entry point>",
+  output: {
+    path: __dirname + "<output folder>",
+    filename: "bundle.js" // default output filename
+  },
+  resolve: {
+    extensions: ['','.js','.jsx']
+  },
+  module: {
+    loaders: [
+      { test: /\.js[x]?$/,
+        exclude: /node_modules/,
+	loader: "babel-loader",
+	query: { presets: ['react','es2015'] }
+      }]
+    }
+};
+```
+The default output name is bundle.js, which needs to be linked
+from the main html page i.e. <script src=path_to/bundle.js></script>
+
+
