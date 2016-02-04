@@ -61,7 +61,7 @@ class Hello extends React.Component{
     var today = new Date(Date.now());
     if (today.getHours() < 18 && today.getHours() > 9)
       return "Good day";
-    else if (today.getHours() >= 18 && today.getHours() < 2)
+    else if (today.getHours() >= 18 || today.getHours() < 2)
       return "Good evening";
     else
       return "Good morning";
