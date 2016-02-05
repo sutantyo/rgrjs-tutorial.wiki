@@ -86,3 +86,13 @@ import Hello from './hello'
 ```
 (giving path name if necessary). 
 
+### props and state
+
+You can pass values between components very easily, for example, to send a variable name with value "Daniel" to
+Hello component, we use
+```
+<Hello name="Daniel"></Hello>
+```
+"Daniel", or more precisely ``name`` is then available in the class Hello scope, accessible via ``this.props.name``. ``props`` is one of two important properties in a react component, the other one is
+``state``. 
+
