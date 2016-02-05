@@ -75,3 +75,14 @@ class Hello extends React.Component{
   )}
 }
 ```
+
+Now, let's go one step further: we can extract the class definition into another file, and then import it from that file. All we need is to create another file, hello.jsx, that has the class definition, and then export it using
+```js
+  export default class Hello extends React.Component{...}
+```
+Alternatively, you can add ``export default Hello`` after the class declaration. In the importing js file, you need to add 
+```
+import Hello from './hello'
+```
+(giving path name if necessary). 
+
