@@ -88,11 +88,43 @@ import Hello from './hello'
 
 ### props and state
 
-You can pass values between components very easily, for example, to send a variable name with value "Daniel" to
-Hello component, we use
+You can pass values between components very easily. For example, to send a variable name with value "Daniel" to
+Hello component, we write
 ```
 <Hello name="Daniel"></Hello>
 ```
-"Daniel", or more precisely ``name`` is then available in the class Hello scope, accessible via ``this.props.name``. ``props`` is one of two important properties in a react component, the other one is
-``state``. 
+"Daniel", or more precisely ``name`` is then available in the class Hello scope, accessible via ``this.props.name``. There are two important objects in a react component, one is props, and the other is state. Props, as you can see, is passed down by the parent component to the child component, and is immutable. State on the other hand, is 'local' to the class, and usually initialised in the constructor. 
+
+One important thing to note is that, a change in state will cause a re-render. For example, here is a new component Timebox which displays the time, notice how on initialisation it is set to change the state every second:
+```js
+import React from 'react';
+
+export default class TimeBox extends React.Component {
+
+  constructor(props){
+    super(props);
+    this.state = {
+      time: new Date()
+    }
+  }
+
+  componentWillMount(){
+    let _this = this;
+    setInterval(function(){
+      _this.setState({time: new Date()});
+    },1000);
+  }
+
+  render(){
+    var timeBox = <div>
+                    <div> The time now is {this.state.time.toTimeString()} </div>
+                  </div>
+    return (
+      <div className="container">
+        {timeBox}
+      </div>
+    );
+  }
+}
+```
 
