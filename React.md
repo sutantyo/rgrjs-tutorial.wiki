@@ -116,13 +116,9 @@ export default class TimeBox extends React.Component {
   }
 
   render(){
-    var timeBox = <div>
-                    <div> The time now is {this.state.time.toTimeString()} </div>
-                  </div>
+    var timeBox = <div> The time now is {this.state.time.toTimeString()} </div>
     return (
-      <div className="container">
-        {timeBox}
-      </div>
+      <div>{timeBox}</div>
     );
   }
 }
