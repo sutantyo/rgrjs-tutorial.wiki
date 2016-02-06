@@ -93,9 +93,10 @@ Hello component, we write
 ```
 <Hello name="Daniel"></Hello>
 ```
-"Daniel", or more precisely ``name`` is then available in the class Hello scope, accessible via ``this.props.name``. There are two important objects in a react component, one is props, and the other is state. Props, as you can see, is passed down by the parent component to the child component, and is immutable. State on the other hand, is 'local' to the class, and usually initialised in the constructor. 
+"Daniel", or more precisely ``name`` is then available in the class Hello scope, accessible via ``this.props.name``. There are two important objects in a react component, one is props, and the other is state. Props, as you can see, is passed down by the parent component to the child component, and is immutable. 
 
-One important thing to note is that, a change in state will cause a re-render. For example, here is a new component Timebox which displays the time, notice how on initialisation it is set to change the state every second:
+State on the other hand, is 'local' to a react component, and is usually initialised in the constructor. 
+It is mutable, and in fact a change in state will cause a re-render. For example, here is a new component Timebox which displays the time, notice how on initialisation it is set to change the state every second:
 ```js
 import React from 'react';
 
