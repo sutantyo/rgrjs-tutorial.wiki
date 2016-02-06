@@ -21,3 +21,5 @@ use it and leave the academic discussion later.
 
 The basic idea is very simple: data flows in a uni-directional flow of data between
 four components: Action, Dispatcher, Store, and View.  
+
+![](https://github.com/sutantyo/rgrjs-tutorial/wiki/Flux/img/flux-intro.png)
