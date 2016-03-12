@@ -40,7 +40,7 @@ You can read more about ES2015 [on Babel's webpage](https://babeljs.io/docs/lear
 
 The Babel library is split into numerous packages, and we are going to be using a few. Some of these packages may have dependencies that we'll cover later (react, for example). Here is the list:
 ```
-  npm install --save babel babel-core
+  npm install --save babel babel-core babel-loader
   npm install --save babel-preset-react babel-preset-es2015
   npm install -g babel-cli
 ```
@@ -79,7 +79,7 @@ then add the following webpack.config.js in the project root folder
 module.exports = {
   entry: "<js entry point, for example ./public/js/start.jsx>",
   output: {
-    path: __dirname + "<output folder, e.g. ./public/js>",
+    path: __dirname + "<output folder, e.g. /public/js>",
     filename: "bundle.js" // default output filename
   },
   resolve: {
