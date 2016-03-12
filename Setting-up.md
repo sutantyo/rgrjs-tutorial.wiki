@@ -71,15 +71,15 @@ writing React code (since each component is one file). [You can read more about 
 
 First, install these two components
 ```js
-  npm install --save-dev webpack
+  npm install --save-dev -g webpack
   npm install --save react react-dom
 ```
 then add the following webpack.config.js in the project root folder
 ```js
 module.exports = {
-  entry: "<entry point>",
+  entry: "<js entry point, for example ./public/js/start.jsx>",
   output: {
-    path: __dirname + "<output folder>",
+    path: __dirname + "<output folder, e.g. ./public/js>",
     filename: "bundle.js" // default output filename
   },
   resolve: {
